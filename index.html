@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>NOOR DISTRIBUTORS JHANG - Return Stock App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loading" class="loading-screen">
+    <div class="spinner"></div>
+    <b>Loading Stock & Customer Database...</b>
+  </div>
+
+  <div id="loginView" class="login-page hidden">
+    <div class="login-card card">
+      <div class="login-icon">🔒</div>
+      <h1>NOOR DISTRIBUTORS</h1>
+      <p>User Login & Admin Portal</p>
+      <form id="loginForm">
+        <label>Username<input id="loginUser" autocomplete="username" placeholder="e.g. admin or booker1" required></label>
+        <label>Password<input id="loginPass" type="password" autocomplete="current-password" placeholder="Enter password" required></label>
+        <button class="btn primary full" type="submit">LOGIN</button>
+      </form>
+      <div class="admin-hint">Master Admin Credentials: <b>admin / admin123</b></div>
+    </div>
+  </div>
+
+  <div id="appView" class="hidden">
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="brand-icon">🏪</div>
+        <div><div class="brand">NOOR DISTRIBUTORS JHANG</div><div class="subtitle">Return Stock App</div></div>
+      </div>
+      <button id="summaryBanner" class="summary-banner">
+        <span>📋</span><span id="summaryText">⚠️ Summary Info NOT SET (Tap to Set)</span><span>✎</span>
+      </button>
+    </header>
+
+    <main id="mainContent" class="content"></main>
+
+    <nav class="bottom-nav">
+      <button data-route="entry" class="nav-item active">📝<span>Return Form</span></button>
+      <button data-route="table" class="nav-item">📊<span>Dashboard & Table</span></button>
+      <button data-route="report" class="nav-item">📄<span>PDF & Share</span></button>
+      <button data-route="admin" class="nav-item">⚙️<span>Admin Portal</span></button>
+    </nav>
+  </div>
+
+  <div id="toast"></div>
+
+  <dialog id="summaryDialog">
+    <form method="dialog" id="summaryForm" class="dialog-card">
+      <h2>Set Day Summary Details</h2>
+      <p>Enter Summary Number, Booker Name, and Delivery Man for this return session.</p>
+      <label>Summary Number (Summ #)<input id="summaryNumber" placeholder="e.g. 1001"></label>
+      <label>Select Delivery Man<select id="deliveryMan"></select></label>
+      <label>Select Booker Name<select id="bookerName"></select></label>
+      <div class="dialog-actions"><button class="btn" value="cancel">Cancel</button><button class="btn primary" value="save">Save Details</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="userDialog">
+    <form method="dialog" id="userForm" class="dialog-card">
+      <h2 id="userDialogTitle">Create New User Account</h2>
+      <input type="hidden" id="editUserId">
+      <label>Full Name *<input id="userName" required></label>
+      <label>Username *<input id="userUsername" required></label>
+      <label>Password *<input id="userPassword" required></label>
+      <label>Role<select id="userRole"><option value="BOOKER">Booker</option><option value="DELIVERY">Delivery Man</option></select></label>
+      <div class="dialog-actions"><button class="btn" value="cancel">Cancel</button><button class="btn primary" value="save">Save Account</button></div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
